@@ -1,5 +1,5 @@
 // Air-Pro Tech offline support: keeps the app, field guide and libraries on the phone.
-const CACHE = 'airpro-v1';
+const CACHE = 'airpro-v2';
 const CORE = ['./', 'index.html', 'backend.js', 'config.js', 'knowledge.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

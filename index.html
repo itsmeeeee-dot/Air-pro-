@@ -62,7 +62,7 @@ ol{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
 </style>
 </head>
 <body>
-<header class="top"><div><div class="brand"><svg width="64" height="50" viewBox="0 0 130 100" role="img" aria-label="Air-Pro logo"><path d="M10 50 L18 34 L22 40 L26 22 L32 34 L38 12 L44 28 L50 6 L56 24 L65 2 L74 24 L80 6 L86 28 L92 12 L98 34 L104 22 L108 40 L112 34 L120 50 Z" fill="#EF4B32"/><path d="M10 50 L120 50 L112 62 L108 74 L104 64 L98 84 L92 66 L86 90 L80 70 L74 96 L68 72 L62 98 L56 72 L50 94 L44 68 L38 86 L32 64 L26 78 L22 62 L18 70 Z" fill="#3D93EE"/><path d="M65 16 L114 50 L65 84 L16 50 Z" fill="#fff" stroke="#0C0D0F" stroke-width="3"/><text x="65" y="57" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="19" fill="#111">AIR-PRO</text></svg><div><b>AIR-PRO</b><small>Heating · Cooling</small></div></div><button id="navHome" class="small" style="min-height:44px">Today</button></div></header>
+<header class="top"><div><div class="brand"><svg width="64" height="50" viewBox="0 0 130 100" role="img" aria-label="Air-Pro logo"><path d="M10 50 L18 34 L22 40 L26 22 L32 34 L38 12 L44 28 L50 6 L56 24 L65 2 L74 24 L80 6 L86 28 L92 12 L98 34 L104 22 L108 40 L112 34 L120 50 Z" fill="#EF4B32"/><path d="M10 50 L120 50 L112 62 L108 74 L104 64 L98 84 L92 66 L86 90 L80 70 L74 96 L68 72 L62 98 L56 72 L50 94 L44 68 L38 86 L32 64 L26 78 L22 62 L18 70 Z" fill="#3D93EE"/><path d="M65 16 L114 50 L65 84 L16 50 Z" fill="#fff" stroke="#0C0D0F" stroke-width="3"/><text x="65" y="57" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="19" fill="#111">AIR-PRO</text></svg><div><b>AIR-PRO</b><small>Heating · Cooling</small></div></div><button id="navHome" class="small" style="min-height:44px">Jobs &amp; hours</button></div></header>
 <main id="app"><p class="mute">Loading your jobs…</p></main>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -74,6 +74,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const app=$('#app');
 let db=null,user=null,sample=null,dict=null,canImg=false,online=false;
 let me='local',boss=true,names={},team=[];
+let sendQ=null;
 const mic={on:false,base:'',job:null,save:null,target:'notes'};
 let days=[],schools=[];
 let jobs=[],settings={rate:'',name:'Air-Pro Heating & Cooling',phone:'423-618-5634',start:'08:30'},view={name:'home'},photoBlob=null,photoUrl=null,busy='',err='';
@@ -131,7 +132,8 @@ async function connect(){
   try{dict=await claude.use('dictation');if(dict){
     dict.onPartial(({text})=>{const n=$('#'+(mic.target||'notes'));if(n&&mic.on)n.value=(mic.base?mic.base+' ':'')+text});
     dict.onFinal(({text})=>{mic.base=(mic.base?mic.base+' ':'')+text;const n=$('#'+(mic.target||'notes'));if(n)n.value=mic.base;if(mic.job){mic.job.notes=mic.base;mic.save&&mic.save()}});
-    dict.onState(({state})=>{mic.on=state==='listening';const b=$('#mic')||$('#qmic');if(b)b.textContent=mic.on?'■ Stop':'● Talk'});
+    dict.onState(({state})=>{const was=mic.on;mic.on=state==='listening';const b=$('#mic')||$('#qmic');if(b)b.textContent=mic.on?'■ Stop':'● Talk';
+      if(was&&!mic.on&&mic.auto&&mic.target==='q'){mic.auto=false;setTimeout(()=>{const q=$('#q');if(q&&q.value.trim()&&sendQ){chat.voice=true;sendQ()}},350)}});
   }}catch(e){dict=null}
   render();
 }
@@ -253,6 +255,13 @@ Knowledge to bring: refrigeration cycle and charging (superheat, subcool, target
 
 Scope: only HVAC/R trade work and this tech's jobs, locations, hours, parts, invoices and service business. For anything else, say in one line that you only handle HVAC work, and offer to help with that.
 
+MOST IMPORTANT, how to help: the tech is standing at the unit, often holding the phone in a dirty hand. Help them right now with whatever they've told you. Never ask them to fill anything in, and never require readings, temperatures or model numbers before helping.
+- First reply: give the most likely causes for what they described (use field_knowledge first), and the ONE quickest check to do right now, with what each result means. Keep it short: about 3 to 6 lines, plain words, like a senior tech talking to a coworker on the phone.
+- Only ask a question if the answer really changes what to check, and ask just one, at the end. Make a reasonable assumption and say it instead of asking ("Assuming it's a split AC with a contactor outside…").
+- If they send a photo (board, LED code, wiring, data plate, gauges), read it and use it.
+- Then go step by step: they report what they found, you narrow it down and give the next single check. If they ask for more detail, give it.
+- Their messages may come from voice dictation and be messy; figure out what they mean.
+
 How to answer: like a senior tech on the phone. Lead with the answer, then the check order. Be specific with numbers and targets. Say plainly when a value depends on the manufacturer's data (charging chart, install manual, fault code table) and to confirm against it; if you aren't sure of a brand-specific fault code or spec, say so instead of guessing. Mention safety briefly when it applies (lockout, discharging capacitors, gas, CO, A2L flammability, confined spaces). Plain text: short paragraphs and "- " bullets, no tables, no headings, no markdown except **bold** for a key value.
 
 Schools are this tech's most important, highest-paying accounts. Each school has its own file (units by tag, visits, hours, parts). When a question touches a school, look at its file; flag repeat failures on the same unit; keep school reports clean enough to hand to a facilities manager.
@@ -284,25 +293,43 @@ async function ask(q){
     turn.content=r.text||turn.content;
   }catch(e){if(e&&e.name==='AbortError')turn.content=turn.content||'(stopped)';else turn.content=(turn.content?turn.content+'\n\n':'')+aiErr(e)}
   chat.busy=false;chat.ctrl=null;saveChat();render();
+  if(chat.voice&&turn.content)speak(turn.content);chat.voice=false;
 }
+const SYMPTOMS=['No cooling','Blowing warm air','No heat','Code on the board','Breaker or fuse keeps tripping','Freezing up / iced over','Short cycling','Water leak','Loud noise','Won\'t turn on'];
+function speakOn(){try{return localStorage.getItem('airpro-speak')!=='off'}catch(e){return true}}
+function speak(t){try{if(!window.speechSynthesis||!speakOn())return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\*\*/g,'').replace(/^\s*[-•]\s*/gm,'').slice(0,1500));u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
+function unlockSpeech(){try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+function openJobForMe(){return jobs.filter(j=>!j.end&&mine(j)).sort((a,b)=>b.start-a.start)[0]||null}
 function askView(){
+  const home=view.name==='home';
+  if(home&&view.jobId===undefined&&!view.noJob){const o=openJobForMe();if(o)view.jobId=o.id}
   const ctx=view.jobId?jobs.find(x=>x.id===view.jobId):null;const sctx=view.schoolId?schools.find(x=>x.id===view.schoolId):null;
-  const starters=sctx?['Summarize this school for this month','Which units here keep failing?','Start a job here']:ctx?['What should I check first on this unit?','Are these readings normal?','Add a 45/5 cap to this job']:['How many hours did I work this week?','I started at 8:30 and finished at 5, half hour lunch','Furnace lights then shuts off after 5 seconds','Which school took the most time this month?'];
-  return `<div class="row sp"><button id="back" class="small">‹ ${ctx?'Job':sctx?'School':'Today'}</button>${chat.msgs.length?'<button id="clearChat" class="small">New chat</button>':''}</div>
-  <h1 style="margin-top:12px">Ask Air-Pro</h1>
-  <p class="mute" style="margin:4px 0 0">HVAC questions, plus your jobs, hours and parts.${ctx?' Talking about '+esc(jobName(ctx))+'.':sctx?' Talking about '+esc(sctx.name)+'.':''}</p>
-  ${!sample?'<p class="err">The assistant isn\'t available in this view.</p>':''}
-  <div id="thread" style="margin-top:12px">
-   ${chat.msgs.length?chat.msgs.map((m,i)=>m.role==='user'?`<div class="card" style="margin-left:40px;background:#23292F">${m.photo?'<div class="mute small">Photo attached</div>':''}${fmtMsg(m.content)}</div>`:`<div class="card" style="white-space:pre-wrap"${i===chat.msgs.length-1&&chat.busy?' id="live"':''}>${m.content?fmtMsg(m.content):'<span class="busy" style="margin:0"><i></i>Thinking…</span>'}</div>`).join(''):
-   `<div>${starters.map(s=>`<button class="job" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
-  </div>
-  <div class="card" style="position:sticky;bottom:8px">
+  const empty=!chat.msgs.length;
+  const d=getDay(ymd(Date.now()));
+  const composer=`
    ${chat.imgUrl?`<div class="row"><img src="${chat.imgUrl}" alt="Attached photo" style="height:56px;border-radius:8px"><button id="rmImg" class="small">Remove</button></div>`:''}
-   <label for="q" class="mute small" style="margin-top:0">Your question</label>
-   <textarea id="q" style="min-height:64px" placeholder="Ask anything HVAC, or about your jobs"></textarea>
-   <div class="row" style="margin-top:8px">${canImg?`<label for="qimg" class="b row" style="margin:0;color:var(--ink);font-size:15px;cursor:pointer">Photo</label><input id="qimg" type="file" accept="image/*" style="display:none">`:''}${dict?'<button id="qmic">● Talk</button>':''}
-   ${chat.busy?'<button id="stop" style="flex:1">Stop</button>':`<button id="send" class="o" style="flex:1" ${sample?'':'disabled'}>Send</button>`}</div>
-  </div>`;
+   <label for="q" class="mute small" style="margin-top:0">${dict?'Talk, type, or snap a photo':'Type, or tap the mic on your keyboard to talk'}</label>
+   <textarea id="q" style="min-height:${empty?'76':'56'}px" placeholder="Carrier condenser, contactor's pulled in but the compressor just hums…"></textarea>
+   <div class="row" style="margin-top:8px">
+    ${dict?`<button id="qmic" class="${empty?'p':'o'}" style="flex:1;min-height:56px;width:auto">${mic.on?'■ Stop':'● Talk'}</button>`:''}
+    ${canImg?`<label for="qimg" class="b row" style="margin:0;color:var(--ink);font-size:15px;cursor:pointer;flex:1;justify-content:center;min-height:56px;border:2px solid var(--ice)">Photo</label><input id="qimg" type="file" accept="image/*" style="display:none">`:''}
+    ${chat.busy?'<button id="stop" style="flex:1;min-height:56px">Stop</button>':`<button id="send" class="${dict?'':'p'}" style="flex:1;min-height:56px;width:auto" ${sample?'':'disabled'}>Send</button>`}</div>`;
+  if(empty) return `
+  ${!home?`<button id="back" class="small">‹ ${ctx?'Job':sctx?'School':'Back'}</button>`:''}
+  <h1 style="margin-top:${home?'4':'12'}px">What's going on?</h1>
+  <p class="mute" style="margin:4px 0 12px">Just say it like you'd tell another tech. No forms. Snap the board, code, wiring or data plate if it helps.${ctx?` <br>Working on: <b>${esc(jobName(ctx))}</b>${home?' <button id="noJob" class="small" style="min-height:32px;background:none;color:var(--mute)">not this job</button>':''}`:''}${sctx?' <br>School: <b>'+esc(sctx.name)+'</b>':''}</p>
+  ${!sample?'<p class="err">The AI isn\'t available in this view.</p>':''}
+  <div class="card" style="margin-top:0;border-color:var(--acc)">${composer}</div>
+  <h2 style="margin-top:16px">Or tap one</h2>
+  <div class="chips">${SYMPTOMS.map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  ${home?`<div class="card" style="margin-top:18px"><div class="row sp"><span class="small">${d&&d.in?`On the clock since ${esc(fmtHM(d.in))} · <span data-worked class="mono">${dur(workedMs(ymd(Date.now())))}</span>`:'Not clocked in'}</span>${d&&d.in?'':`<button id="inNow" class="small" style="min-height:40px">Clock in</button>`}</div>
+   <div class="row" style="margin-top:10px;flex-wrap:wrap"><button id="goWork" style="flex:1">Jobs &amp; hours</button><button id="goGuide2" style="flex:1">Field guide</button>${schools.length?'<button id="goSchools2" style="flex:1">Schools</button>':''}</div></div>`:''}`;
+  return `<div class="row sp">${!home?`<button id="back" class="small">‹ ${ctx?'Job':sctx?'School':'Back'}</button>`:'<span></span>'}<span class="row"><button id="spk" class="small" style="min-height:40px">${speakOn()?'Voice on':'Voice off'}</button><button id="clearChat" class="small" style="min-height:40px">New problem</button></span></div>
+  ${ctx?`<p class="mute small" style="margin:8px 0 0">Working on: ${esc(jobName(ctx))}</p>`:''}
+  <div id="thread" style="margin-top:8px">
+   ${chat.msgs.map((m,i)=>m.role==='user'?`<div class="card" style="margin-left:40px;background:#23292F">${m.photo?'<div class="mute small">Photo</div>':''}${fmtMsg(m.content)}</div>`:`<div class="card" style="white-space:pre-wrap;font-size:17px"${i===chat.msgs.length-1&&chat.busy?' id="live"':''}>${m.content?fmtMsg(m.content):'<span class="busy" style="margin:0"><i></i>Thinking…</span>'}</div>`).join('')}
+  </div>
+  <div class="card" style="position:sticky;bottom:8px;border-color:var(--acc)">${composer}</div>`;
 }
 const sameUnit=(a,b)=>{const s1=a.unit&&norm(a.unit.serial),s2=b.unit&&norm(b.unit.serial);if(s1&&s2)return s1===s2;if(a.tag&&b.tag)return norm(a.tag)===norm(b.tag);return false};
 /* ---------- field library ---------- */
@@ -316,7 +343,7 @@ function kbSearch(q,n=5){if(!KB.length)return [];let ws=kw(q);ws=ws.concat(...ws
    .filter(x=>x.sc>=3).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.e)}
 const kbBrief=e=>({title:e.title,hidden_causes:e.causes,checks:e.checks,key_tip:e.tip,source:e.src});
 function guideView(){const q=view.q||'';const res=q?kbSearch(q,12):KB;
-  return `<button id="back" class="small">‹ Today</button><h1 style="margin-top:12px">Field guide</h1>
+  return `<button id="back" class="small">‹ Jobs &amp; hours</button><h1 style="margin-top:12px">Field guide</h1>
   <p class="mute" style="margin:4px 0 0">Hidden causes, misleading codes and checks, gathered from techs' write-ups. ${KB.length} entries.</p>
   <label for="gq">Search a code, symptom or part</label><input id="gq" value="${esc(q)}" placeholder="pressure switch, HPS lockout, flame sensor">
   ${res.length?res.map(e=>`<details class="card"><summary style="cursor:pointer;font-weight:700">${esc(e.title)}</summary>
@@ -328,10 +355,10 @@ const pastFor=j=>jobs.filter(x=>x.id!==j.id&&x.start<j.start&&(j.schoolId?(x.sch
 /* ---------- views ---------- */
 function render(){
   const v=view.name;
-  app.innerHTML=v==='home'?home():v==='new'?newJob():v==='job'?jobView():v==='history'?history():v==='settings'?settingsView():v==='ask'?askView():v==='day'?dayView():v==='hours'?hoursView():v==='schools'?schoolsView():v==='school'?schoolView():v==='team'?teamView():v==='guide'?guideView():'';
+  app.innerHTML=v==='home'?askView():v==='work'?workView():v==='new'?newJob():v==='job'?jobView():v==='history'?history():v==='settings'?settingsView():v==='ask'?askView():v==='day'?dayView():v==='hours'?hoursView():v==='schools'?schoolsView():v==='school'?schoolView():v==='team'?teamView():v==='guide'?guideView():'';
   wire();
 }
-function home(){
+function workView(){
   const ds=ymd(Date.now());const tj=jobs.filter(j=>ymd(j.start)===ds&&mine(j)).sort((a,b)=>b.start-a.start);
   const d=getDay(ds);const st=settings.start||'08:30';
   const week=weekDays(0).reduce((s,x)=>s+workedMs(x),0);
@@ -341,7 +368,8 @@ function home(){
   const hcard=!d||!d.in?`<div class="card"><h2>Your hours</h2><p class="mute small" style="margin:0 0 8px">Not clocked in yet today.</p><div class="row">${(atTime(ds,st)??Infinity)<=Date.now()?`<button class="o" id="inUsual" style="flex:1">Started at ${esc(fmtHM(st))}</button>`:''}<button id="inNow" class="${(atTime(ds,st)??Infinity)<=Date.now()?'':'o'}" style="flex:1">Clock in now</button></div></div>`
    :`<div class="card"><div class="row sp"><div><h2 style="margin:0">Your hours</h2><div class="mute small">In ${esc(fmtHM(d.in))}${d.out?' · out '+esc(fmtHM(d.out)):''}${d.brk?' · '+esc(d.brk)+' min break':''}${(d.extra||[]).length?' · + other time':''}</div></div><b class="mono" data-worked style="font-size:22px">${dur(workedMs(ds))}</b></div>
     <div class="row" style="margin-top:10px">${d.out?'':'<button id="clockOut" class="o" style="flex:1">Clock out</button>'}<button id="editDay" style="flex:1">Edit today</button></div></div>`;
-  return `<div class="row sp"><div><div class="mute">${esc(fmtDate(Date.now()))}</div><h1>Your day</h1></div></div>
+  return `<button id="goDx" class="p" style="margin-bottom:14px">Diagnose with AI · talk or snap a photo</button>
+  <div class="row sp"><div><div class="mute">${esc(fmtDate(Date.now()))}</div><h1>Your day</h1></div></div>
   ${open.length?`<div class="card okbox"><h2 style="color:var(--ok)">Job in progress</h2>${open.map(j=>`<button class="job" data-open="${esc(j.id)}" style="background:none;border:0;padding:4px 0;margin:0"><span>${schoolOf(j)?'<span class="pill sch">School</span> ':''}${esc(jobName(j))}<br><span class="mute">${esc(unitLine(j))}</span></span><span class="mono" data-live="${esc(j.id)}" style="color:var(--acc)">${clock(onSite(j))}</span></button>`).join('')}</div>`:''}
   <div style="margin-top:14px"><button class="p" id="newJob">Snap a data plate · new job</button></div>
   ${hcard}
@@ -352,7 +380,7 @@ function home(){
   ${boss&&online?`<button id="goTeam" class="o" style="width:100%;margin-top:12px">Team · hours and jobs for every tech${window.AP&&AP.pending.length?' · '+AP.pending.length+' waiting':''}</button>`:''}
   <div class="row" style="margin-top:12px"><button id="goHours" style="flex:1">My hours</button><button id="goHist" style="flex:1">All jobs</button></div>
   <button id="goGuide" class="job" style="margin-top:8px"><span><b>Field guide</b><br><span class="mute small">Misleading codes, hidden causes, shortcuts</span></span><span class="mute">›</span></button>
-  <div class="row" style="margin-top:8px"><button id="goAsk" class="o" style="flex:2">Ask Air-Pro</button><button id="goSet" style="flex:1">Settings</button></div>
+  <div class="row" style="margin-top:8px"><button id="goAsk" class="o" style="flex:2">Diagnose with AI</button><button id="goSet" style="flex:1">Settings</button></div>
   ${!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'<div class="card" style="border-color:var(--ice)"><b>Install it:</b> tap Safari\'s Share button, then <b>Add to Home Screen</b>.</div>':''}
   <p class="mute small" id="status">${online?'Shared with the Air-Pro team. Jobs and school files are visible to everyone; '+(boss?'you can see every tech\'s hours.':'your hours are visible to you and the owner.'):'Saved on this phone until you\'re connected.'}</p>`;
 }
@@ -404,7 +432,7 @@ function teamView(){
   const ds=ymd(Date.now());const wd=weekDays(view.off||0);const ids=allTechIds();
   const rows=ids.map(t=>{const d=getDay(ds,t);const open=jobs.filter(j=>!j.end&&techOf(j)===t).sort((a,b)=>b.start-a.start)[0];return {t,d,open,today:workedMs(ds,t),week:wd.reduce((s,x)=>s+workedMs(x,t),0),jobsToday:jobs.filter(j=>ymd(j.start)===ds&&techOf(j)===t).length}}).sort((a,b)=>(a.t===me)-(b.t===me)||techName(a.t).localeCompare(techName(b.t)));
   const tw=rows.reduce((s,r)=>s+r.week,0);const sw=jobs.filter(j=>j.schoolId&&wd.includes(ymd(j.start))).reduce((s,j)=>s+onSite(j),0);
-  return `<button id="back" class="small">‹ Today</button><h1 style="margin-top:12px">Team</h1>
+  return `<button id="back" class="small">‹ Jobs &amp; hours</button><h1 style="margin-top:12px">Team</h1>
   <div class="row sp" style="margin-top:10px"><button id="wPrev" aria-label="Previous week">‹</button><b>Week of ${esc(fmtDate(parseDay(wd[0])))}</b><button id="wNext" aria-label="Next week" ${(view.off||0)>=0?'disabled':''}>›</button></div>
   <div class="grid g2"><div class="stat"><small>Team hours this week</small><b class="mono">${dur(tw)}</b></div><div class="stat"><small>School job time</small><b class="mono">${dur(sw)}</b></div></div>
   ${window.AP&&AP.pending.length?`<div class="card warnbox"><h2>Waiting for approval</h2>${AP.pending.map(p=>`<div class="row sp" style="padding:6px 0"><span>${esc(p.name||'New tech')}<br><span class="mute small">${esc(p.email||'')}</span></span><span class="row"><button data-approve="${esc(p.id)}" class="o">Approve</button><button data-deny="${esc(p.id)}" class="small" style="background:none;color:var(--mute)">Deny</button></span></div>`).join('')}</div>`:''}
@@ -421,7 +449,7 @@ function unitsAt(sj){const m=new Map();[...sj].sort((a,b)=>a.start-b.start).forE
 function findSchool(name){const n=norm(name);return schools.find(s=>norm(s.name)===n)||schools.find(s=>norm(s.name).includes(n)||n.includes(norm(s.name)))}
 function schoolsView(){
   const [a,b,label]=monthRange(0);
-  return `<button id="back" class="small">‹ Today</button><h1 style="margin-top:12px">Schools</h1>
+  return `<button id="back" class="small">‹ Jobs &amp; hours</button><h1 style="margin-top:12px">Schools</h1>
   <p class="mute" style="margin:4px 0 0">Every school has its own file: its units, visits, hours and parts. Numbers below are for ${esc(label)}.</p>
   ${schools.length?[...schools].sort((x,y)=>x.name.localeCompare(y.name)).map(s=>{const m=jobs.filter(j=>j.schoolId===s.id&&j.start>=a&&j.start<b);return `<button class="job" data-school="${esc(s.id)}" style="border-color:var(--sch)"><span><b>${esc(s.name)}</b><br><span class="mute small">${esc(s.address||'No address')}</span></span><span class="small mono" style="text-align:right">${m.length} jobs<br>${dur(m.reduce((t,j)=>t+onSite(j),0))}</span></button>`}).join(''):'<p class="mute">No schools yet. Add your first one below.</p>'}
   <div class="card"><h2>Add a school</h2><label for="nsName">School name</label><input id="nsName" placeholder="Lincoln Elementary"><label for="nsAddr">Address</label><input id="nsAddr"><button class="o" id="addSchool" style="width:100%;margin-top:12px">Add school</button></div>
@@ -523,11 +551,11 @@ function unitCard(u,editable){
 }
 const RD=[['suction','Suction psi'],['liquid','Liquid psi'],['sh','Superheat °F'],['sc','Subcool °F'],['oat','Outdoor °F'],['rat','Return °F'],['sat','Supply °F'],['amps','Comp amps']];
 function jobView(){
-  const j=jobs.find(x=>x.id===view.id);if(!j){view={name:'home'};return home()}
+  const j=jobs.find(x=>x.id===view.id);if(!j){view={name:'work'};return workView()}
   const past=pastFor(j);const r=j.readings||{};const dx=j.dx;
   const parts=j.parts||[];
   const tot=parts.reduce((s,p)=>s+(parseFloat(p.price)||0)*(parseFloat(p.qty)||0),0)+(parseFloat(settings.rate)||0)*onSite(j)/3600000;
-  return `<button id="back" class="small">‹ Today</button>
+  return `<button id="back" class="small">‹ Jobs &amp; hours</button>
   ${sample?`<button id="askJob" class="o" style="float:right">Ask about this job</button>`:''}
   <div class="row sp" style="margin-top:12px;align-items:flex-end;clear:both"><div><div class="mute small">${schoolOf(j)?'<span class="pill sch" style="margin:0 4px 4px 0">School</span>':''}${esc(jobName(j))}${j.complaint?' · '+esc(j.complaint):''}</div><h1>${j.end?'Job done':'On the job'}</h1></div><div class="mono" data-live="${esc(j.id)}" style="font-size:22px;font-weight:700;color:var(--acc)">${clock(onSite(j))}</div></div>
   ${!mine(j)?`<p class="mute small" style="margin:4px 0 0">${esc(techName(techOf(j)))}'s job</p>`:''}
@@ -561,13 +589,13 @@ function jobView(){
 function history(){
   const all=[...jobs].sort((a,b)=>b.start-a.start);const q=view.q||'';
   const f=all.filter(j=>(!view.sch||j.schoolId)&&(!view.mine||mine(j))&&(!q||norm([jobName(j),j.address,j.unit&&j.unit.model,j.unit&&j.unit.serial,j.unit&&j.unit.brand,j.summary].join(' ')).includes(norm(q))));
-  return `<button id="back" class="small">‹ Today</button><h1 style="margin-top:12px">All jobs</h1>
+  return `<button id="back" class="small">‹ Jobs &amp; hours</button><h1 style="margin-top:12px">All jobs</h1>
   <div class="row" style="margin-top:10px"><button id="fAll" class="${view.sch||view.mine?'':'o'}" style="flex:1">All</button><button id="fMine" class="${view.mine?'o':''}" style="flex:1">Mine</button><button id="fSch" class="${view.sch?'o':''}" style="flex:1">Schools</button></div>
   <label for="q">Search address, school, model, serial</label><input id="q" value="${esc(q)}" placeholder="Oak St or 24ACC">
   ${f.length?f.map(j=>`<button class="job" data-open="${esc(j.id)}"><span>${schoolOf(j)?'<span class="pill sch">School</span> ':''}${esc(jobName(j))}<br><span class="mute small">${esc(fmtDate(j.start))} · ${esc(techName(techOf(j)))} · ${esc(unitLine(j))}</span></span><span class="mono small">${dur(onSite(j))}</span></button>`).join(''):'<p class="mute">No jobs found.</p>'}`;
 }
 function settingsView(){
-  return `<button id="back" class="small">‹ Today</button><h1 style="margin-top:12px">Settings</h1>
+  return `<button id="back" class="small">‹ Jobs &amp; hours</button><h1 style="margin-top:12px">Settings</h1>
   <h2 style="margin-top:16px">Me</h2>
   <label for="sStart">My day usually starts at</label><input id="sStart" type="time" value="${esc(settings.start||'08:30')}">
   <label for="sMe">My name (for reports)</label><input id="sMe" value="${esc(settings.me||'')}">
@@ -585,7 +613,7 @@ async function copy(text,el){try{await navigator.clipboard.writeText(text);if(el
 function wire(){
   app.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go({name:'job',id:b.dataset.open}));
   const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn};
-  on('back',()=>go({name:'home'}));on('goHist',()=>go({name:'history'}));on('goSet',()=>go({name:'settings'}));
+  on('back',()=>go({name:'work'}));on('goHist',()=>go({name:'history'}));on('goSet',()=>go({name:'settings'}));
   on('newJob',()=>{photoBlob=null;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;go({name:'new'})});
   on('goHours',()=>go({name:'hours'}));on('goSchools',()=>go({name:'schools'}));
   app.querySelectorAll('[data-school]').forEach(b=>b.onclick=()=>go({name:'school',id:b.dataset.school}));
@@ -594,7 +622,7 @@ function wire(){
   on('inNow',async()=>{await clockIn(hmNow());render()});
   on('clockOut',async()=>{const d=getDay(ymd(Date.now()));if(d){d.out=hmNow();await saveDay(d)}render()});
   on('editDay',()=>go({name:'day',date:ymd(Date.now())}));
-  on('goTeam',()=>go({name:'team'}));on('goGuide',()=>go({name:'guide'}));
+  on('goTeam',()=>go({name:'team'}));on('goDx',()=>go({name:'home'}));on('goGuide',()=>go({name:'guide'}));
   if(view.name==='guide'){const g=$('#gq');g.oninput=()=>{view.q=g.value;const p=g.selectionStart;render();const n=$('#gq');n.focus();n.setSelectionRange(p,p)}}
   if(view.name==='hours'||view.name==='team'){on('wPrev',()=>{view.off=(view.off||0)-1;render()});on('wNext',()=>{view.off=Math.min(0,(view.off||0)+1);render()})}
   if(view.name==='hours'){on('copyWeek',()=>copy(weekSheet(view.off||0,view.tech||me),$('#copied')));if(view.tech)on('back',()=>go({name:'team',off:view.off}));
@@ -679,25 +707,31 @@ function wire(){
       const pl=(j.parts||[]).filter(p=>p.name).map(p=>{const t=(parseFloat(p.price)||0)*(parseFloat(p.qty)||0);return `  ${p.name} × ${p.qty}${t?'  '+money(t):''}`});
       const lab=rate?rate*hrs:0;const total=lab+(j.parts||[]).reduce((s,p)=>s+(parseFloat(p.price)||0)*(parseFloat(p.qty)||0),0);
       copy([`Service invoice${settings.name?' · '+settings.name:''}${settings.phone?' · '+settings.phone:''}`,fmtDate(j.start),schoolOf(j)?schoolOf(j).name:'',j.address,j.tag?'Unit: '+j.tag:'','',`Equipment: ${[u.brand,u.model].filter(Boolean).join(' ')}${u.serial?' SN '+u.serial:''}`,'',`Work performed: ${j.summary||''}`,'',pl.length?'Parts:\n'+pl.join('\n'):'',`Labor: ${hrs.toFixed(2)} h${lab?'  '+money(lab):''}`,(j.recs||[]).length?'\nRecommended: '+j.recs.join('; '):'',total?`\nTotal: ${money(total)}`:''].filter(x=>x!=='').join('\n'),$('#copied'))});
-    on('del',async()=>{const b=$('#del');if(b.dataset.sure){await delJob(j.id);go({name:'home'})}else{b.dataset.sure='1';b.textContent='Tap again to delete for good';b.style.color='var(--bad)'}});
+    on('del',async()=>{const b=$('#del');if(b.dataset.sure){await delJob(j.id);go({name:'work'})}else{b.dataset.sure='1';b.textContent='Tap again to delete for good';b.style.color='var(--bad)'}});
   }
-  on('goAsk',()=>go({name:'ask'}));on('askJob',()=>go({name:'ask',jobId:view.id}));
-  if(view.name==='ask'){
+  on('goAsk',()=>go({name:'home'}));on('askJob',()=>go({name:'ask',jobId:view.id}));
+  if(view.name==='ask'||view.name==='home'){
     const back=$('#back');if(back&&view.jobId)back.onclick=()=>go({name:'job',id:view.jobId});if(back&&view.schoolId)back.onclick=()=>go({name:'school',id:view.schoolId});
-    const q=$('#q');const send=()=>{const v=q.value;q.value='';ask(v)};
+    const q=$('#q');const send=()=>{const v=q.value;q.value='';ask(v)};sendQ=send;
+    on('goWork',()=>go({name:'work'}));on('goGuide2',()=>go({name:'guide'}));on('goSchools2',()=>go({name:'schools'}));
+    on('noJob',()=>{view.noJob=true;view.jobId=null;render()});
+    on('spk',()=>{try{localStorage.setItem('airpro-speak',speakOn()?'off':'on')}catch(e){}if(!speakOn())try{speechSynthesis.cancel()}catch(e){}render()});
     on('send',send);q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!chat.busy&&sample)send()}};
     on('stop',()=>chat.ctrl&&chat.ctrl.abort());
-    on('clearChat',()=>{chat.msgs=[];saveChat();render()});
+    on('clearChat',()=>{chat.msgs=[];saveChat();try{speechSynthesis.cancel()}catch(e){}render()});
     on('rmImg',()=>{chat.img=null;if(chat.imgUrl)URL.revokeObjectURL(chat.imgUrl);chat.imgUrl=null;render()});
     app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
-    const qi=$('#qimg');if(qi)qi.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{chat.img=await shrink(f)}catch(x){chat.img=f}if(chat.imgUrl)URL.revokeObjectURL(chat.imgUrl);chat.imgUrl=URL.createObjectURL(f);const keep=$('#q').value;render();$('#q').value=keep};
-    const qm=$('#qmic');if(qm&&dict){mic.job=null;mic.save=null;mic.target='q';qm.onclick=()=>{if(mic.on){dict.stop().catch(()=>{});return}mic.base=q.value;dict.start().catch(()=>{})}}
+    const qi=$('#qimg');if(qi)qi.onchange=async e=>{const f=e.target.files[0];if(!f)return;unlockSpeech();try{chat.img=await shrink(f)}catch(x){chat.img=f}if(chat.imgUrl)URL.revokeObjectURL(chat.imgUrl);chat.imgUrl=URL.createObjectURL(f);const keep=$('#q').value;
+      if(!keep.trim()){ask('Here is a photo from the job. Tell me what you see and what it points to, then what to check.')}else{render();$('#q').value=keep}};
+    const qm=$('#qmic');if(qm&&dict){mic.job=null;mic.save=null;mic.target='q';qm.onclick=()=>{if(mic.on){dict.stop().catch(()=>{});return}unlockSpeech();try{speechSynthesis.cancel()}catch(e){}mic.base=q.value;mic.auto=true;dict.start().catch(()=>{mic.auto=false})}}
+    on('send',()=>{unlockSpeech();send()});
+    app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{unlockSpeech();ask(b.dataset.q)});
     const t=$('#thread');if(t&&chat.msgs.length)t.lastElementChild.scrollIntoView({block:'end'});
   }
   if(view.name==='history'){on('fAll',()=>{view.sch=false;view.mine=false;render()});on('fMine',()=>{view.mine=true;view.sch=false;render()});on('fSch',()=>{view.sch=true;view.mine=false;render()});const q=$('#q');q.oninput=e=>{view.q=e.target.value;const p=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}
-  if(view.name==='settings'){on('copyInvite',()=>copy(AP.inviteLink(),$('#copied')));on('signOut',()=>AP.signOut());on('saveSet',async()=>{if(boss){settings.name=$('#sName').value.trim();settings.rate=$('#sRate').value.trim()}settings.start=$('#sStart').value||'08:30';settings.me=$('#sMe').value.trim();await saveSettings();go({name:'home'})})}
+  if(view.name==='settings'){on('copyInvite',()=>copy(AP.inviteLink(),$('#copied')));on('signOut',()=>AP.signOut());on('saveSet',async()=>{if(boss){settings.name=$('#sName').value.trim();settings.rate=$('#sRate').value.trim()}settings.start=$('#sStart').value||'08:30';settings.me=$('#sMe').value.trim();await saveSettings();go({name:'work'})})}
 }
-$('#navHome').onclick=()=>go({name:'home'});
+$('#navHome').onclick=()=>go({name:'work'});const _br=document.querySelector('.brand');if(_br){_br.style.cursor='pointer';_br.onclick=()=>go({name:'home'})}
 setInterval(()=>{const w=document.querySelectorAll('[data-worked]');if(w.length){const t=dur(workedMs(ymd(Date.now())));w.forEach(e=>e.textContent=t)}document.querySelectorAll('[data-live]').forEach(e=>{const j=jobs.find(x=>x.id===e.dataset.live);if(j)e.textContent=clock(onSite(j))})},1000);
 if(window.AP)AP.onChange=()=>softRender();
 lsLoad();fixFutureIn();render();connect();
