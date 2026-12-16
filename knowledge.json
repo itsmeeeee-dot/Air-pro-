@@ -1,0 +1,1627 @@
+{
+ "version": "2026-12-16",
+ "entries": [
+  {
+   "id": "hps-lockout",
+   "title": "High-pressure switch trip or HPS lockout code — usually not the switch",
+   "tags": [
+    "high pressure",
+    "hps",
+    "high head",
+    "lockout",
+    "code",
+    "condenser",
+    "pressure switch",
+    "cooling",
+    "trip"
+   ],
+   "applies": "",
+   "causes": [
+    "Dirty condenser coil, often packed between the rows of a 2- or 3-row coil (cottonwood, lint, grass) while the outside face looks clean",
+    "Condenser fan not running or running slow: bad fan capacitor, worn bearings, motor cycling on its own internal overload",
+    "Fan blade slipped on the shaft, wrong blade or wrong pitch after a motor swap, blade sitting at the wrong depth in the shroud, motor running backwards",
+    "Hot air recirculating: unit under a deck, boxed in by shrubs or fencing, two units blowing into each other, dryer vent blowing lint into the coil",
+    "Overcharge, often from someone adding refrigerant on a low-suction call that was really an airflow or restriction problem",
+    "Non-condensables (air or nitrogen) left in after a poor evacuation",
+    "Liquid line service valve left closed or barely open after install or pump-down, or a fully plugged drier: head climbs to the switch in seconds while suction drops toward vacuum",
+    "Heat pump in heat mode: the indoor coil is the condenser, so low indoor airflow (dirty filter, closed registers, blower or ECM problem) trips the HPS",
+    "Defrost not terminating (bad coil sensor or board), so pressures climb during defrost",
+    "The circuit, not the switch: loose or corroded spade connector, chewed wire, broken wire in the harness reading as an open switch"
+   ],
+   "checks": [
+    "Watch the condenser fan run and check its amps and capacitor before connecting gauges",
+    "Shine a light through the coil from inside the unit (fan side out) to see packed debris; clean from the inside out",
+    "With gauges: condensing temperature is typically about 15–30°F over outdoor ambient on standard units and less on high-efficiency units; much higher points to airflow, overcharge or non-condensables",
+    "High subcool with high head suggests overcharge or non-condensables; very high head with suction near vacuum suggests a closed valve or full restriction",
+    "Non-condensable check: unit off, let pressures equalize with the outdoor fan running; standing pressure well above the PT value for ambient temperature means air in the system",
+    "With the unit tripped, measure 24V across the switch to prove which device is open, then ohm the switch cold"
+   ],
+   "tip": "Replacing the switch almost never fixes an HPS lockout. The switch is reporting a real high head condition or a wiring fault; find which.",
+   "src": "Carrier service literature; Danfoss troubleshooter; Green Building Advisor; HVAC tech forums"
+  },
+  {
+   "id": "lps-lockout",
+   "title": "Low-pressure switch trip or LPS lockout",
+   "tags": [
+    "low pressure",
+    "lps",
+    "lockout",
+    "low suction",
+    "code",
+    "pressure switch",
+    "heat pump",
+    "cold"
+   ],
+   "applies": "",
+   "causes": [
+    "Low charge from a leak",
+    "Low indoor airflow in cooling: dirty filter or coil, weak blower, collapsed or disconnected duct, frozen coil",
+    "Restriction: plugged drier or strainer, TXV failing closed or lost bulb charge, kinked line set",
+    "Cooling running at low outdoor temperatures without a low-ambient kit (server rooms, IT closets, schools in winter)",
+    "Heat pump in heat mode at very low outdoor temperature or coming out of defrost; some boards ignore the LPS for a set time at startup and defrost, others don't",
+    "Loose or corroded wiring on the switch circuit"
+   ],
+   "checks": [
+    "Check airflow and coil condition before refrigerant",
+    "Compare superheat and subcool: low subcool + high superheat = undercharge; high subcool + high superheat = restriction",
+    "Feel or measure for a temperature drop across the drier or any kinked spot; a cold or sweating spot is a restriction",
+    "On heat pumps, note whether trips happen only at startup or right after defrost"
+   ],
+   "tip": "A heat pump that trips LPS only on cold starts or after defrost may be marginally low on charge or have a weak LPS; one that trips mid-run in cooling usually has an airflow or restriction problem.",
+   "src": "Carrier service literature; HVAC School five pillars"
+  },
+  {
+   "id": "five-pillars",
+   "title": "Charge diagnosis: undercharge vs restriction vs overcharge vs airflow",
+   "tags": [
+    "superheat",
+    "subcool",
+    "subcooling",
+    "low charge",
+    "restriction",
+    "overcharge",
+    "txv",
+    "piston",
+    "airflow",
+    "charging",
+    "diagnosis",
+    "pressures"
+   ],
+   "applies": "",
+   "causes": [
+    "Undercharge: low suction, low to normal head, high superheat, LOW subcool, low compressor amps",
+    "Liquid line restriction: low suction, normal to low head, high superheat, HIGH subcool (refrigerant stacks in the condenser), temperature drop or frost at the restriction",
+    "Overcharge: high head, high subcool, low superheat, high amps",
+    "Low indoor airflow: low suction, low superheat on fixed metering, often normal subcool, high temperature split, possible coil freeze",
+    "Weak or leaking compressor or reversing valve bypassing: high suction, low head, low amps, low temperature split"
+   ],
+   "checks": [
+    "Take all five: suction, head, superheat, subcool and air temperature split (plus compressor amps)",
+    "Fix airflow before touching charge: filter, coil, blower, static pressure",
+    "Piston/fixed orifice: charge by superheat using the manufacturer's chart (indoor wet bulb and outdoor dry bulb)",
+    "TXV/EEV: charge by subcool to the target on the data plate, commonly around 8–12°F; TXVs hold roughly 5–15°F superheat",
+    "Charge in cooling mode whenever possible; heat-mode charging is unreliable unless the manufacturer gives a heat chart, otherwise weigh it in"
+   ],
+   "tip": "Never set a charge by one number. 'Low on refrigerant' is the most common wrong diagnosis; an undercharge and a liquid line restriction look alike until you check subcool.",
+   "src": "HVAC School (Bryan Orr) 5 Pillars; ACHR News 'The Professor'; SupplyHouse"
+  },
+  {
+   "id": "txv",
+   "title": "TXV problems: bulb placement, lost bulb charge, hunting",
+   "tags": [
+    "txv",
+    "expansion valve",
+    "bulb",
+    "hunting",
+    "flooding",
+    "starving",
+    "superheat",
+    "metering"
+   ],
+   "applies": "",
+   "causes": [
+    "Sensing bulb loose, uninsulated or mounted on a vertical run or the bottom of the line, causing hunting or flooding",
+    "Bulb lost its charge: valve fails closed, starving the coil (high superheat, low suction, normal to high subcool)",
+    "Debris in the inlet screen or valve, often after a compressor burnout or a dirty install",
+    "Equalizer line kinked or capped incorrectly"
+   ],
+   "checks": [
+    "Bulb should be tight on a clean horizontal section of suction line, about the 10 or 2 o'clock position on larger lines, and insulated",
+    "Bulb test: warm the bulb in your hand or cool it with ice and watch suction pressure and superheat respond; no response = failed power head or stuck valve",
+    "High subcool + high superheat at the coil with no drier temperature drop points at the TXV itself"
+   ],
+   "tip": "Check bulb mounting and insulation before condemning a TXV; a loose bulb causes most 'bad TXV' callbacks.",
+   "src": "HVAC School tech tips (TXV bulb placement); manufacturer literature"
+  },
+  {
+   "id": "noncondensables",
+   "title": "Air or nitrogen in the system (non-condensables)",
+   "tags": [
+    "non-condensables",
+    "noncondensables",
+    "air in system",
+    "evacuation",
+    "high head",
+    "vacuum"
+   ],
+   "applies": "",
+   "causes": [
+    "Poor or skipped evacuation after a repair or install",
+    "Nitrogen not fully recovered or purged after pressure testing",
+    "Leak on the low side that pulled air in while running in vacuum"
+   ],
+   "checks": [
+    "Standing-pressure test: unit off, outdoor fan run to equalize coil to ambient; pressure noticeably above saturation for ambient means non-condensables",
+    "Symptoms: high head, high condensing temperature over ambient, subcool may look normal or erratic"
+   ],
+   "tip": "Recover, repair, pull a proper vacuum (to manufacturer spec, decay test), and weigh the charge back in.",
+   "src": "Danfoss troubleshooter; standard practice"
+  },
+  {
+   "id": "frozen-coil",
+   "title": "Frozen indoor coil — causes besides low charge",
+   "tags": [
+    "frozen",
+    "ice",
+    "freeze",
+    "frozen coil",
+    "iced",
+    "evaporator",
+    "suction line ice"
+   ],
+   "applies": "",
+   "causes": [
+    "Dirty filter, dirty coil face, dirty blower wheel",
+    "Blower on the wrong speed: cooling running on a low heat tap, ECM tap or dip switch wrong, Y not wired to the air handler so it never ramps to cooling speed",
+    "Blower not running at all while compressor runs: bad fan relay, board, ECM module, or a smart thermostat without G or C",
+    "Collapsed flex, closed or blocked returns, many supply registers closed",
+    "Undercharge or restriction",
+    "Running cooling at night or in low outdoor temps, oversized system at low load, very low setpoints",
+    "Dehumidification mode slowing the blower too much"
+   ],
+   "checks": [
+    "Thaw completely with the blower on before reading pressures",
+    "Check total external static pressure; most residential equipment is rated around 0.5 in. w.c.",
+    "Confirm blower speed for cooling (taps, dip switches, ECM programming)",
+    "Then check charge with the five pillars"
+   ],
+   "tip": "Ice on the suction line at the condenser doesn't prove low charge; low airflow does the same thing.",
+   "src": "ACHR News; Trane and Lennox troubleshooting pages; inspectapedia"
+  },
+  {
+   "id": "condenser-coil-clean",
+   "title": "Condenser coil that looks clean but isn't",
+   "tags": [
+    "condenser",
+    "coil cleaning",
+    "dirty coil",
+    "high head",
+    "cottonwood",
+    "microchannel"
+   ],
+   "applies": "",
+   "causes": [
+    "Debris trapped between rows of multi-row coils",
+    "Hard-water scale from lawn sprinklers hitting the coil",
+    "Lint from a nearby dryer vent",
+    "Microchannel coils damaged by harsh cleaners or high-pressure spray"
+   ],
+   "checks": [
+    "Pull the top or fan assembly and look through the coil from the inside with a flashlight",
+    "Rinse from the inside out at low pressure; use cleaners the manufacturer allows (many microchannel coils call for water or mild cleaners only)"
+   ],
+   "tip": "Don't pump down microchannel coils; they aren't designed to hold the whole charge.",
+   "src": "HVAC School; manufacturer guidance"
+  },
+  {
+   "id": "contactor",
+   "title": "Contactor problems and the 'bad' contactor that wasn't",
+   "tags": [
+    "contactor",
+    "pitted",
+    "chatter",
+    "buzzing",
+    "single pole",
+    "ants",
+    "coil",
+    "voltage drop"
+   ],
+   "applies": "",
+   "causes": [
+    "Pitted contacts: voltage drop across closed contacts under load (anything over a fraction of a volt is suspect) starves the compressor at startup",
+    "Chatter from low coil voltage: long thermostat wire run, undersized wire, weak or wrong-tap transformer, smart thermostat power stealing",
+    "Ants or insects packed between the contacts (common in the South)",
+    "Single-pole contactors only break one leg: the other leg stays live, so the load side reads voltage to ground with the contactor open. That's normal, not a stuck contactor, and the unit is still dangerous"
+   ],
+   "checks": [
+    "Measure voltage across each pole with the unit running",
+    "Measure coil voltage at the contactor while it's pulled in (about 24–29 VAC)",
+    "Ohm the coil (typically 10–100 Ω); open or very low = bad coil"
+   ],
+   "tip": "A shorted contactor coil is a top cause of blown 3A/5A board fuses on cooling calls.",
+   "src": "HVAC School ('The Bad Contactor That Wasn't'); AC Service Tech; appliantology forum"
+  },
+  {
+   "id": "capacitor",
+   "title": "Capacitor testing the smart way",
+   "tags": [
+    "capacitor",
+    "cap",
+    "dual capacitor",
+    "run capacitor",
+    "microfarad",
+    "bulging",
+    "weak cap",
+    "fan cap",
+    "herm"
+   ],
+   "applies": "",
+   "causes": [
+    "Weak fan side of a dual cap slows the condenser fan and causes high head and HPS trips",
+    "Weak blower cap slows the indoor fan: limit trips in heat, freeze-ups in cooling",
+    "Bulged or leaking caps, but a cap can look fine and still be weak"
+   ],
+   "checks": [
+    "Test under load: µF = (start-winding amps × 2652) ÷ volts across the cap; compare to the rating (commonly ±5–6%)",
+    "Or test with power off and discharged using a meter's capacitance setting",
+    "Replace with the same µF; don't oversize a run cap",
+    "Check HERM vs FAN terminals are wired correctly after replacement"
+   ],
+   "tip": "Always check both sides of a dual cap; a dead fan side is often the real cause behind a compressor or HPS complaint.",
+   "src": "HVAC School ('Testing Run Capacitors the Smart and Easy Way')"
+  },
+  {
+   "id": "compressor-no-start",
+   "title": "Compressor won't start, hums, or trips — before you condemn it",
+   "tags": [
+    "compressor",
+    "hum",
+    "won't start",
+    "locked rotor",
+    "overload",
+    "hard start",
+    "thermal overload",
+    "scroll"
+   ],
+   "applies": "",
+   "causes": [
+    "Internal overload open because the compressor is hot (often from low charge, a bad fan, or low voltage)",
+    "Bad run capacitor, failed start components (potential relay on older units)",
+    "Pitted contactor or low voltage at the compressor during start (voltage drop over about 10% points to wiring, contactor or utility)",
+    "Burned terminal or plug on the compressor",
+    "Three-phase scroll running backwards (loud, no pumping, pressures don't move): swap two legs",
+    "Actually seized or open winding"
+   ],
+   "checks": [
+    "Ohm C-R, C-S and R-S with power off: C-R and C-S open but R-S normal = internal overload open, not a dead compressor",
+    "Cool a hot shell with water (power off) and leave the meter on continuity across C-R so it beeps when the overload resets; it can take an hour or more",
+    "Measure voltage at the compressor terminals during the start attempt",
+    "A hard start kit can confirm a marginal start but fix the cause too"
+   ],
+   "tip": "Plenty of compressors quoted for replacement turned out to be on internal overload; let it cool and find out why it got hot.",
+   "src": "HVAC School; ACHR News (Bryan Orr); AC Service Tech; Contracting Business"
+  },
+  {
+   "id": "compressor-grounded",
+   "title": "Breaker trips: grounded compressor vs something else",
+   "tags": [
+    "breaker",
+    "tripping",
+    "short to ground",
+    "grounded",
+    "megger",
+    "shorted",
+    "fuse",
+    "compressor"
+   ],
+   "applies": "",
+   "causes": [
+    "Compressor winding shorted to the shell",
+    "Grounded condenser fan motor",
+    "Rodent-chewed or rubbed-through wires at the disconnect or whip",
+    "Weak or overheated breaker (heat on the lug)",
+    "Burned compressor terminal (fusite)"
+   ],
+   "checks": [
+    "Isolate: lift the compressor leads and power the unit; if the breaker holds and everything else runs, the short is in the compressor",
+    "Ohm each compressor terminal to a clean spot on the copper; a low reading = grounded. Anything under about 0.5 MΩ on a megger is a fault",
+    "A standard ohmmeter can miss insulation breakdown that only shows at line voltage; megger if in doubt",
+    "Check the breaker lug for heat discoloration"
+   ],
+   "tip": "A grounded compressor usually means moisture or acid in the system. Do an acid test and add a suction line drier on the replacement or it will happen again.",
+   "src": "HVAC School (isolation diagnosis, grounded compressor); Contracting Business; HeatingHelp (Eugene Silberstein)"
+  },
+  {
+   "id": "condenser-fan",
+   "title": "Condenser fan motor and blade gotchas",
+   "tags": [
+    "condenser fan",
+    "fan motor",
+    "fan blade",
+    "shroud",
+    "rotation",
+    "high head",
+    "overload"
+   ],
+   "applies": "",
+   "causes": [
+    "Motor overheats and stops on its own internal overload, then restarts: intermittent HPS trips that never happen while you're watching",
+    "Replacement motor wired for the wrong rotation",
+    "Blade at the wrong height in the shroud after a swap",
+    "Wrong blade pitch or diameter"
+   ],
+   "checks": [
+    "Mark blade position before removing it; match rotation, RPM, HP and blade",
+    "Feel the motor body after a long run; check amps against nameplate",
+    "Spin by hand with power off: stiff or gritty = bearings"
+   ],
+   "tip": "If the HPS trips only on hot afternoons, suspect a fan motor that cycles on its overload.",
+   "src": "HVAC School ('Fan Blade Shroud Depth'); field practice"
+  },
+  {
+   "id": "dirty-filter-hidden",
+   "title": "Restricted airflow that hides",
+   "tags": [
+    "static pressure",
+    "airflow",
+    "return",
+    "flex duct",
+    "filter",
+    "delta t",
+    "undersized duct"
+   ],
+   "applies": "",
+   "causes": [
+    "High-MERV or pleated filter in a return sized for a fiberglass filter",
+    "Collapsed or kinked flex, flex pulled tight around framing",
+    "Dirty evaporator coil above a furnace (very common and hidden)",
+    "Return disconnected in the attic, pulling hot attic air: high suction, high return temperature, low capacity",
+    "Closed or blocked registers, furniture on returns"
+   ],
+   "checks": [
+    "Measure total external static pressure and compare to nameplate",
+    "Compare return air temperature at the unit to room temperature; a big gap means a return leak",
+    "Check temperature rise on furnaces against the nameplate range"
+   ],
+   "tip": "Static pressure is the fastest way to prove an airflow problem to a customer.",
+   "src": "HeatingHelp forum; HVAC School"
+  },
+  {
+   "id": "fuse-blowing",
+   "title": "Board 3A/5A fuse keeps blowing",
+   "tags": [
+    "fuse",
+    "3 amp",
+    "5 amp",
+    "blown fuse",
+    "short",
+    "low voltage",
+    "24v",
+    "transformer",
+    "thermostat wire"
+   ],
+   "applies": "",
+   "causes": [
+    "Thermostat wire to the condenser rubbed through on the cabinet, chewed by animals, cut by a string trimmer, or bare ends touching under a wire nut",
+    "Shorted contactor coil or reversing valve coil",
+    "Wet float switch or condensate pump wiring",
+    "Thermostat wire stapled through or pinched behind a panel",
+    "Accessory loads: humidifier solenoid, zone dampers, UV light, added to an undersized transformer",
+    "Only in heat: melted rollout or limit wiring touching the cabinet, gas valve coil shorted",
+    "Insulation or foil tape rubbing a limit switch (reported on a Nordyne furnace)"
+   ],
+   "checks": [
+    "Isolation: unhook the conductors from the R/Y/W terminals and touch each one to R one at a time; the one that sparks or blows the fuse is the circuit to chase",
+    "Disconnect the condenser's Y and C at the furnace and retry; if it holds, the short is in the outdoor wire or the contactor",
+    "Use a resettable low-voltage breaker in place of the fuse while hunting",
+    "Note which mode blows it (cool only, heat only, fan) to narrow the circuit"
+   ],
+   "tip": "If the fuse only blows after you leave, look for a wire that rubs on sheet metal when the unit vibrates. Never up-size the fuse; it protects the transformer.",
+   "src": "HVAC School (isolation diagnosis; 'The Fuse Only Blows When You Leave'); HeatingHelp; appliantology"
+  },
+  {
+   "id": "transformer-208",
+   "title": "208V buildings and transformer taps",
+   "tags": [
+    "208",
+    "208v",
+    "transformer",
+    "tap",
+    "low voltage",
+    "school",
+    "commercial",
+    "chatter",
+    "three phase"
+   ],
+   "applies": "",
+   "causes": [
+    "Commercial buildings and schools are often 208V, not 240V; transformers left on the 240V tap put out low control voltage",
+    "Low control voltage causes contactor chatter, relays dropping out and boards resetting",
+    "Equipment rated 208/230 has a minimum around 197V; motors run hot near the bottom"
+   ],
+   "checks": [
+    "Measure line voltage under load and set the transformer primary tap to match",
+    "Measure secondary voltage at the furnace or air handler with everything energized",
+    "Check transformer VA against added accessories"
+   ],
+   "tip": "Moving the transformer to the 208V tap fixes plenty of mystery chatter calls in schools.",
+   "src": "Field practice; manufacturer installation manuals"
+  },
+  {
+   "id": "high-voltage-inverter",
+   "title": "Steady high voltage killing inverter boards",
+   "tags": [
+    "inverter",
+    "board",
+    "high voltage",
+    "surge",
+    "mini split",
+    "variable speed",
+    "failure"
+   ],
+   "applies": "",
+   "causes": [
+    "Utility voltage sitting above about 250V steady-state",
+    "Surge protectors don't help with steady-state overvoltage, only spikes"
+   ],
+   "checks": [
+    "Log line voltage over time, especially at night and on weekends",
+    "Inverter equipment is commonly rated about 10% over 230V and 5% under 208V; outside that range boards fail early",
+    "Ask the utility to check the service if voltage is consistently high"
+   ],
+   "tip": "Repeated inverter board failures at the same address are often a voltage problem, not bad luck.",
+   "src": "HVAC School podcast ('The Inverter Voltage Problem')"
+  },
+  {
+   "id": "three-phase",
+   "title": "Three-phase motors: single phasing and voltage unbalance",
+   "tags": [
+    "three phase",
+    "3 phase",
+    "single phasing",
+    "unbalance",
+    "rtu",
+    "phase monitor",
+    "blown fuse",
+    "compressor"
+   ],
+   "applies": "",
+   "causes": [
+    "One blown fuse in the disconnect: compressor hums and trips, fans run slow or hot",
+    "Voltage unbalance over about 2% overheats motors",
+    "Phase monitor tripping on a real problem or set wrong"
+   ],
+   "checks": [
+    "Measure all three phase-to-phase voltages and calculate unbalance (max deviation from average ÷ average)",
+    "Check each fuse with power off, not by looking",
+    "Check amp draw on all three legs"
+   ],
+   "tip": "Rotate leads (rolling the phases) to see whether high amps follow the motor or the supply.",
+   "src": "Field practice; NEMA motor guidance"
+  },
+  {
+   "id": "ecm-x13",
+   "title": "ECM / X13 blower diagnosis",
+   "tags": [
+    "ecm",
+    "x13",
+    "blower",
+    "motor",
+    "module",
+    "constant torque",
+    "variable speed",
+    "taps",
+    "gfci"
+   ],
+   "applies": "",
+   "causes": [
+    "No 24V command on a programmed tap (board or thermostat issue, not the motor)",
+    "Unprogrammed tap selected after a swap",
+    "Moisture in the module: missing drip loops, unsealed cabinet penetrations sucking humid air in",
+    "High static making the motor hunt, puff or ramp loudly",
+    "Variable-speed module failure (the motor windings are often fine)"
+   ],
+   "checks": [
+    "X13: with line voltage at L/N and 24V between C and a programmed tap, it should run; if not, motor or module is bad",
+    "Variable-speed: use the 16-pin go/no-go test (jumper tester) to tell board vs motor",
+    "Check the module for water marks or swollen parts",
+    "Motor windings: phase-to-phase resistances equal and no path to ground"
+   ],
+   "tip": "Most ECM motors that get replaced weren't the problem. ECM motors can also trip a GFCI from normal leakage current without being bad.",
+   "src": "HVAC School ('Drip Loops and Straws', ECM GFCI); AC Service Tech; United HVAC Motors"
+  },
+  {
+   "id": "smart-tstat",
+   "title": "Smart thermostat side effects",
+   "tags": [
+    "thermostat",
+    "smart thermostat",
+    "c wire",
+    "power stealing",
+    "short cycling",
+    "chatter",
+    "configuration",
+    "heat pump",
+    "o/b"
+   ],
+   "applies": "",
+   "causes": [
+    "No C wire: power-stealing makes contactors chatter, furnaces short-cycle or blowers glitch",
+    "Configured for the wrong equipment (gas vs heat pump, O vs B, aux heat lockout temperature)",
+    "Cycle-per-hour setting wrong for the equipment",
+    "Mounted where a supply register or sun hits it"
+   ],
+   "checks": [
+    "Check thermostat configuration screens before chasing the equipment",
+    "Run a C wire or use an add-a-wire adapter",
+    "Watch the thermostat's own equipment status while the unit cycles"
+   ],
+   "tip": "Rheem/Ruud heat pumps use B (energized in heat); most others use O (energized in cooling). A wrong setting makes it heat in cooling mode.",
+   "src": "HVAC School defrost tips; field practice"
+  },
+  {
+   "id": "float-switch",
+   "title": "Float switch trips and R vs Y",
+   "tags": [
+    "float switch",
+    "condensate",
+    "drain",
+    "overflow",
+    "safety switch",
+    "r",
+    "y",
+    "no cooling",
+    "thermostat blank"
+   ],
+   "applies": "",
+   "causes": [
+    "Clogged trap or drain line (algae, slime, insects), no vent after the trap, drain pitched wrong",
+    "Rusted or cracked primary pan",
+    "Draw-through units: no trap or trap too short for the negative pressure, so water won't drain",
+    "Float installed out of level or stuck"
+   ],
+   "checks": [
+    "Always find why it tripped: look for water first",
+    "Breaking R shuts down the thermostat and, on heat pumps, the defrost board (blank thermostat calls); breaking Y only stops the compressor",
+    "Communicating systems: use the manufacturer's dedicated input rather than breaking a data wire"
+   ],
+   "tip": "A blank thermostat in summer is often just a float switch that broke R.",
+   "src": "HVAC School ('Should the Float Switch Break R or Y?', 'Where Should the Float Switch Go?')"
+  },
+  {
+   "id": "comm-systems",
+   "title": "Communicating systems (Infinity, Lennox iComfort, Trane Link, Daikin One)",
+   "tags": [
+    "communicating",
+    "communication error",
+    "data wire",
+    "a b",
+    "rs-485",
+    "infinity",
+    "icomfort",
+    "comm"
+   ],
+   "applies": "",
+   "causes": [
+    "Data wires (A/B) swapped, loose, or run with line voltage",
+    "Spliced or damaged thermostat cable, especially to the outdoor unit",
+    "Extra wire nutted to a data wire picking up noise",
+    "Boards not re-installed or not addressed after replacement"
+   ],
+   "checks": [
+    "Measure DC voltage on each data line to common and compare to the manufacturer's values",
+    "Run a separate cable for communication if the manual calls for it (Lennox, for example)",
+    "Look for a dedicated float-switch or accessory input instead of breaking a data wire"
+   ],
+   "tip": "When in doubt, temporarily run a new short cable direct to eliminate the house wiring.",
+   "src": "HVAC School (communication system refresher, shielded cable)"
+  },
+  {
+   "id": "ps-open",
+   "title": "Furnace pressure switch open / failed to prove draft — the switch is rarely bad",
+   "tags": [
+    "pressure switch",
+    "draft",
+    "inducer",
+    "code 31",
+    "3 flashes",
+    "pressure switch open",
+    "failed to prove",
+    "furnace",
+    "no heat",
+    "condensate"
+   ],
+   "applies": "",
+   "causes": [
+    "Blocked vent or intake: nests, wasp nests, snow or ice at the termination, debris",
+    "Condensing furnace trap plugged or partly plugged; it can drain during lockout so the furnace runs after reset and fails later",
+    "Condensate line or pump discharge frozen outside overnight",
+    "Pressure switch tubing cracked, brittle, kinked, full of water or crud; corroded or plugged port nipple on the collector box",
+    "Inducer weak: worn bearings, cracked or loose wheel, high amp draw",
+    "Furnace out of level so water backs into the inducer; vent pipe sagging and holding water instead of pitching back to the furnace",
+    "Vent too long, undersized, or too many elbows; wind at the terminations",
+    "Low line voltage slowing the inducer"
+   ],
+   "checks": [
+    "Read and photograph the fault code before power cycling",
+    "Measure draft with a manometer at the switch tubing and compare to the switch's rated close point on its label",
+    "If draft is above the setpoint and the switch stays open, the switch is bad; if below, the venting, inducer or drain is the problem",
+    "Measure voltage drop across the closed switch; more than about 0.1 VAC suggests pitted contacts",
+    "Check inducer amps and listen for noise as it warms up",
+    "Pull and inspect the trap and drain; reprime the trap after service"
+   ],
+   "tip": "Carrier/Bryant code 31 means the switch didn't close or opened while running. A switch replaced without a draft reading is a likely callback.",
+   "src": "HVAC School ('Properly Diagnosing a Gas Furnace Pressure Switch', Justin Skinner); Ferguson; GSI; HVAC Training Shop"
+  },
+  {
+   "id": "ps-closed",
+   "title": "Pressure switch stuck closed",
+   "tags": [
+    "pressure switch closed",
+    "code 23",
+    "stuck closed",
+    "2 flashes",
+    "furnace"
+   ],
+   "applies": "",
+   "causes": [
+    "Welded contacts",
+    "Switch jumpered by someone",
+    "Tubing on the wrong port",
+    "Board relay or wiring fault"
+   ],
+   "checks": [
+    "The board checks the switch is open before starting the inducer; with power on and inducer off, measure across the switch",
+    "Unplug the tubing: if it stays closed, the switch is bad"
+   ],
+   "tip": "Carrier/Bryant code 23 means the switch didn't open after the call ended.",
+   "src": "HVAC School"
+  },
+  {
+   "id": "limit-trip",
+   "title": "Furnace high-limit trips",
+   "tags": [
+    "limit",
+    "high limit",
+    "overheat",
+    "code 33",
+    "4 flashes",
+    "temperature rise",
+    "limit switch",
+    "furnace",
+    "short cycling"
+   ],
+   "applies": "",
+   "causes": [
+    "Dirty filter or a dirty A/C coil sitting on top of the furnace (very common, hidden)",
+    "Undersized or restricted return, closed registers, crushed flex",
+    "Blower on too low a heat speed, wrong ECM setting, weak blower capacitor, dirty blower wheel",
+    "Overfired: gas pressure too high, wrong orifices (LP orifices on natural gas or vice versa)",
+    "Oversized furnace on small ductwork",
+    "A limit that has tripped many times can weaken and open early"
+   ],
+   "checks": [
+    "Measure temperature rise (supply minus return) and compare to the nameplate range",
+    "Measure total external static pressure",
+    "Check manifold gas pressure against the rating plate",
+    "Pull the blower door and look at the coil inlet with a mirror or camera"
+   ],
+   "tip": "The limit switch is almost always telling the truth. Fix the airflow, then replace the limit if it has been tripping for a long time.",
+   "src": "HeatingHelp forum; Carrier; inspectandtest.net; JSW tech KB"
+  },
+  {
+   "id": "rollout",
+   "title": "Flame rollout switch tripped",
+   "tags": [
+    "rollout",
+    "roll out",
+    "flame rollout",
+    "manual reset",
+    "furnace",
+    "boiler",
+    "cracked heat exchanger"
+   ],
+   "applies": "",
+   "causes": [
+    "Blocked or partly blocked secondary heat exchanger on 90%+ furnaces (very common)",
+    "Blocked flue, chimney or vent",
+    "Cracked primary heat exchanger: watch the flame move or roll when the blower starts",
+    "Overfiring from high gas pressure or wrong orifices",
+    "Misaligned or rusted burners, blocked flame carryover",
+    "Broken turbulators dropped into the tubes",
+    "Weak inducer not pulling the flame in"
+   ],
+   "checks": [
+    "Never just reset and leave: a rollout is a combustion warning",
+    "Watch the flame through ignition and blower start",
+    "Check inducer performance and gas pressure",
+    "Do a combustion analysis and check for CO"
+   ],
+   "tip": "Rollout switches are one-time or manual reset for a reason; a trip means flames left the burner box.",
+   "src": "Trane rollout flowchart; Lennox; HeatingHelp; HVACR Fundamentals"
+  },
+  {
+   "id": "flame-sense",
+   "title": "Flame sensor problems that come back",
+   "tags": [
+    "flame sensor",
+    "flame sense",
+    "microamps",
+    "flame rectification",
+    "short cycle",
+    "lights then shuts off",
+    "code 34",
+    "ignition",
+    "grounding",
+    "polarity"
+   ],
+   "applies": "",
+   "causes": [
+    "Poor ground: burner assembly not bonded, loose board ground, corroded ground to the chassis",
+    "Reversed polarity at the furnace (hot and neutral swapped), often after panel or receptacle work",
+    "Generator or inverter power without a proper neutral-ground bond",
+    "Cracked ceramic insulator or a deposit on the ceramic grounding the rod",
+    "Rod not in the flame, or flame lifting off from high gas pressure or dirty burners",
+    "Dirty rod (but repeated cleaning shouldn't be the fix)"
+   ],
+   "checks": [
+    "Measure flame current in series with the sensor: typically 0.5–10 µA DC, commonly 2–6",
+    "Check polarity and ground at the furnace with a meter",
+    "Inspect the ceramic, sensor position and flame quality",
+    "If you clean it, use a fine abrasive pad or steel wool, not sandpaper"
+   ],
+   "tip": "If a flame sensor 'keeps failing', it's the grounding or polarity, not the sensor. Many boards have a polarity fault code.",
+   "src": "HVAC School ('Flame Sensing: The Basics'); HeatingHelp forum; ACHR News; Meier Supply"
+  },
+  {
+   "id": "ignition-gas",
+   "title": "Igniter glows but no flame / delayed ignition",
+   "tags": [
+    "igniter",
+    "ignitor",
+    "hsi",
+    "no flame",
+    "gas valve",
+    "delayed ignition",
+    "boom",
+    "gas pressure",
+    "lp"
+   ],
+   "applies": "",
+   "causes": [
+    "No 24V to the gas valve: pressure switch or limit opened during the sequence",
+    "Gas supply: LP tank low or empty, manual valve partly closed, undersized gas line dropping pressure on startup",
+    "Gas valve stuck or failed",
+    "Weak igniter (cracked or high resistance) not getting hot enough",
+    "Delayed ignition boom: dirty burners or carryover, low gas pressure"
+   ],
+   "checks": [
+    "Check for 24V at the gas valve during trial for ignition",
+    "Measure inlet and manifold pressure: natural gas inlet typically 5–7 in. w.c., manifold about 3.5; LP inlet about 11–13, manifold about 10 (check the rating plate)",
+    "Watch inlet pressure as other gas appliances fire",
+    "Ohm the igniter cold and compare to the manufacturer's range"
+   ],
+   "tip": "An LP customer with no heat: check the tank gauge first.",
+   "src": "HVAC School ('Troubleshooting 90%+ Gas Furnaces'); Interplay Learning"
+  },
+  {
+   "id": "condensate-90",
+   "title": "90%+ furnace condensate gotchas",
+   "tags": [
+    "condensate",
+    "trap",
+    "drain",
+    "90%",
+    "condensing furnace",
+    "pressure switch",
+    "freeze",
+    "pump"
+   ],
+   "applies": "",
+   "causes": [
+    "Trap not primed after service",
+    "Drain hoses on the wrong ports for the installed orientation",
+    "Furnace drain teed into the A/C drain without its own trap",
+    "Pump discharge or outdoor drain freezing",
+    "Insects (stink bugs) or algae blocking the drain"
+   ],
+   "checks": [
+    "Follow the manufacturer's drain diagram for the orientation",
+    "Screen open drain ends",
+    "Heat tape or reroute drains that freeze"
+   ],
+   "tip": "Partial drain clogs cause intermittent pressure-switch lockouts that clear by the time you arrive.",
+   "src": "HVAC School; reader comments on HVAC School"
+  },
+  {
+   "id": "short-cycle-furnace",
+   "title": "Furnace short cycling",
+   "tags": [
+    "short cycling",
+    "short cycle",
+    "cycles on and off",
+    "furnace",
+    "thermostat"
+   ],
+   "applies": "",
+   "causes": [
+    "Limit trips from low airflow",
+    "Flame loss from weak flame signal",
+    "Thermostat cycle rate wrong for gas heat, or thermostat near a supply register",
+    "Oversized furnace",
+    "Power-stealing smart thermostat"
+   ],
+   "checks": [
+    "Watch a full cycle and note what ends it: thermostat satisfied, limit, flame loss, or pressure switch",
+    "Pull the fault history from the board"
+   ],
+   "tip": "Figure out what ends each cycle; the fix is different for each.",
+   "src": "Trane troubleshooting; field practice"
+  },
+  {
+   "id": "co-heat-exchanger",
+   "title": "Suspected cracked heat exchanger / CO",
+   "tags": [
+    "carbon monoxide",
+    "co",
+    "cracked heat exchanger",
+    "combustion",
+    "flame",
+    "safety"
+   ],
+   "applies": "",
+   "causes": [
+    "Cracks or holes, often at bends or seams",
+    "Flame disturbance or rollout when the blower starts",
+    "Soot or rust at the burner area"
+   ],
+   "checks": [
+    "Combustion analysis at the flue and CO check in the supply air",
+    "Watch flame with the blower off and on",
+    "Camera inspection of the heat exchanger where possible"
+   ],
+   "tip": "Test and document before you tell a customer the heat exchanger is cracked; a clear photo or analyzer printout prevents arguments.",
+   "src": "Field practice"
+  },
+  {
+   "id": "blower-runs",
+   "title": "Blower runs all the time",
+   "tags": [
+    "blower runs constantly",
+    "fan won't shut off",
+    "continuous fan",
+    "limit open",
+    "a2l",
+    "mitigation"
+   ],
+   "applies": "",
+   "causes": [
+    "Limit switch open: the board runs the blower to cool the heat exchanger",
+    "Fan relay stuck on the board",
+    "Thermostat fan set to ON, or G wired to R",
+    "A2L refrigerant detection system in mitigation (leak detected, sensor fault or sensor unplugged)",
+    "ECM module failure"
+   ],
+   "checks": [
+    "Read the board's fault code",
+    "Disconnect G at the board to see if it stops",
+    "On 2025+ R-454B or R-32 equipment, check the RDS/mitigation board LED"
+   ],
+   "tip": "On new A2L equipment, a blower that won't stop is often the leak sensor, not the furnace.",
+   "src": "Trane support (LDS); Lennox RDS literature"
+  },
+  {
+   "id": "defrost",
+   "title": "Heat pump defrost problems",
+   "tags": [
+    "defrost",
+    "iced",
+    "frozen heat pump",
+    "ice",
+    "defrost board",
+    "defrost sensor",
+    "smoking",
+    "steam",
+    "heat pump"
+   ],
+   "applies": "",
+   "causes": [
+    "Coil sensor not clamped tight to the coil, or wiring damaged by animals or lawn equipment (more common than a bad sensor)",
+    "Board fault or loose connections",
+    "Reversing valve not shifting",
+    "Low charge",
+    "Water dripping onto the unit from a gutter, unit sitting too low in snow, freezing rain"
+   ],
+   "checks": [
+    "Read the board's fault code first",
+    "Time/temp boards: the sensor closes near freezing (Carrier closes about 32°F, opens about 65°F) and defrost starts after the 30/60/90-minute timer",
+    "Demand boards compare coil and outdoor sensors; they still force defrost after a max interval",
+    "Force defrost with the TEST or speed-up pins; confirm O (or B) and W have 24V and the outdoor fan stops",
+    "Thermistor sensors: compare resistance to the chart at the coil temperature; you can't jump them out like a snap-disc thermostat"
+   ],
+   "tip": "'Smoking heat pump' calls are usually normal defrost steam; explain it over the phone.",
+   "src": "HVAC School ('Heat Pump Defrost Troubleshooting Tips'); ACHR News (Matthew Akins); Contracting Business"
+  },
+  {
+   "id": "reversing-valve",
+   "title": "Reversing valve stuck or leaking",
+   "tags": [
+    "reversing valve",
+    "stuck",
+    "heat pump",
+    "blowing cold",
+    "won't switch",
+    "touch test",
+    "solenoid",
+    "o terminal",
+    "b terminal"
+   ],
+   "applies": "",
+   "causes": [
+    "Solenoid coil open or not getting 24V (check O or B)",
+    "Valve mechanically stuck (needs pressure difference to shift, so a low charge or weak compressor makes it look stuck)",
+    "Internal leak bypassing hot gas to suction: symptoms look like a bad compressor (high suction, low head, low capacity)"
+   ],
+   "checks": [
+    "Check 24V at the coil, coil resistance, and that a screwdriver is pulled by the magnet when energized",
+    "Touch test: discharge line always hot, the common suction line always cold; the suction line should be within a few degrees of the suction port. Warmer by more than about 3–5°F suggests an internal leak",
+    "Try switching modes several times under full pressure difference; a light tap on the body can free a sticky slide",
+    "A leak may show in one mode and not the other"
+   ],
+   "tip": "Before condemning a compressor on a heat pump for low capacity, touch-test the reversing valve.",
+   "src": "ACHR News (Matthew Akins); HVAC School ('Diagnosing a Reversing Valve'); Ferguson"
+  },
+  {
+   "id": "hp-cold-air",
+   "title": "Heat pump blowing cool air in heat",
+   "tags": [
+    "heat pump",
+    "cold air",
+    "not heating",
+    "aux heat",
+    "emergency heat",
+    "heat strips"
+   ],
+   "applies": "",
+   "causes": [
+    "Normal: heat pump supply air is cooler than a furnace (often 90–100°F), and it blows cooler during defrost",
+    "Aux heat breaker off, sequencer or relay failed, element open, thermal fuse links open",
+    "Thermostat configured as a straight A/C, or with an aux lockout temperature set too low",
+    "Reversing valve stuck in cooling, low charge"
+   ],
+   "checks": [
+    "Measure supply and return temperatures and amps on each heat strip",
+    "Check thermostat installer settings",
+    "Confirm the outdoor unit is running in heat"
+   ],
+   "tip": "Air handlers can have more than one power circuit; verify every breaker is off before working on strips.",
+   "src": "HVAC School ('Testing Electric Heat — A Cautionary Tale'); Carrier homeowner guidance"
+  },
+  {
+   "id": "ms-comm",
+   "title": "Mini-split communication errors (E6, U4, E1, EE and similar)",
+   "tags": [
+    "mini split",
+    "ductless",
+    "communication error",
+    "e6",
+    "u4",
+    "e1",
+    "ee",
+    "comm error",
+    "gree",
+    "daikin",
+    "mitsubishi",
+    "fujitsu",
+    "mrcool"
+   ],
+   "applies": "",
+   "causes": [
+    "Wrong interconnect wire: most call for 14 AWG stranded 4-conductor rated 600V; thermostat wire or solid wire causes problems",
+    "Splices anywhere in the run, wire nuts, damaged insulation along the run",
+    "Terminals swapped (1/2/3) or loose, missing ground",
+    "Power surge or lightning damage to a board",
+    "Long runs next to other power wiring picking up noise"
+   ],
+   "checks": [
+    "Inspect the entire run between units, not just the ends",
+    "Check voltage at the terminals against the service manual; on many units the signal terminal shows fluctuating DC",
+    "Kill power for several minutes so capacitors discharge, then restart",
+    "Use the manufacturer's service tool or simulator where available to isolate indoor vs outdoor"
+   ],
+   "tip": "Gree says wrong wire and splices cause E6 more often than any bad board.",
+   "src": "Gree tech tip (E6 guide); Daikin and Mitsubishi literature"
+  },
+  {
+   "id": "ms-charge",
+   "title": "Charging and checking mini-splits",
+   "tags": [
+    "mini split",
+    "charging",
+    "weigh in",
+    "refrigerant",
+    "test mode",
+    "inverter",
+    "line set",
+    "flare"
+   ],
+   "applies": "",
+   "causes": [
+    "Variable-speed operation changes pressures constantly, so live charging by pressure is unreliable",
+    "Line sets longer than the precharged length need added charge per foot"
+   ],
+   "checks": [
+    "Use the unit's test or forced-cooling mode for fixed-speed readings",
+    "On a low-charge unit: find the leak, recover, repair, evacuate and weigh in the full nameplate charge plus line-set adder",
+    "Leak check every flare first; flares are the most common mini-split leak"
+   ],
+   "tip": "Weigh it in. Don't top off an inverter system by pressure.",
+   "src": "ACHR News (diagnosing ductless); HVAC School mini-split article"
+  },
+  {
+   "id": "ms-flare",
+   "title": "Flare leaks",
+   "tags": [
+    "flare",
+    "leak",
+    "mini split",
+    "torque",
+    "nitrogen",
+    "pressure test"
+   ],
+   "applies": "",
+   "causes": [
+    "Flares made with the wrong tool or wrong depth, not deburred",
+    "Under- or over-torqued nuts",
+    "Heat cycling between modes stressing marginal flares"
+   ],
+   "checks": [
+    "Use a quality eccentric flaring tool and a flare gauge",
+    "Torque to spec with a torque wrench",
+    "Pressure test with nitrogen and soap or electronic detection before evacuation"
+   ],
+   "tip": "Remaking a questionable flare takes minutes; a callback for a slow leak takes a day.",
+   "src": "HVAC School mini-split guide"
+  },
+  {
+   "id": "ms-short-cycle",
+   "title": "Mini-split short cycling or overshooting",
+   "tags": [
+    "mini split",
+    "short cycling",
+    "overshoot",
+    "thermistor",
+    "oversized",
+    "remote sensor"
+   ],
+   "applies": "",
+   "causes": [
+    "Return-air thermistor at the head reads warm air near the ceiling, so the unit satisfies early or overshoots",
+    "Unit oversized for the room's load; at low load it can't turn down far enough",
+    "Head mounted near a door or exterior wall"
+   ],
+   "checks": [
+    "Add a wired remote controller or remote sensor at occupant level",
+    "Check the minimum capacity vs the actual load"
+   ],
+   "tip": "Normal inverter operation modulates; repeated full stops every few minutes means oversizing or sensing problems.",
+   "src": "Green Building Advisor; HeatingHelp; Senville"
+  },
+  {
+   "id": "inverter-board",
+   "title": "Inverter board testing safety",
+   "tags": [
+    "inverter",
+    "board",
+    "ipm",
+    "capacitor",
+    "dc bus",
+    "diode",
+    "mini split",
+    "variable speed"
+   ],
+   "applies": "",
+   "causes": [
+    "Board failures from surges, high steady voltage, heat on the heat sink, or a failing compressor",
+    "Compressor speed steps down from heat sink or discharge temperature protection before a fault appears"
+   ],
+   "checks": [
+    "After killing power, wait and measure the DC bus capacitor voltage before touching anything; it can hold hundreds of volts",
+    "Test diode bridges and IPM with diode mode per the service manual",
+    "No part of an inverter board should measure to ground"
+   ],
+   "tip": "Use the manufacturer's values; numbers vary by brand.",
+   "src": "HVAC School ('Troubleshooting Inverter Boards')"
+  },
+  {
+   "id": "a2l-rds",
+   "title": "A2L (R-454B / R-32) leak detection sensors",
+   "tags": [
+    "a2l",
+    "r-454b",
+    "454b",
+    "r-32",
+    "rds",
+    "lds",
+    "leak sensor",
+    "mitigation",
+    "refrigerant detection",
+    "blower runs"
+   ],
+   "applies": "",
+   "causes": [
+    "Sensor detects refrigerant, or reports a fault, end of life, unplugged, or lost communication: all put the system into mitigation (blower on, compressor and heat off)",
+    "Systems over about 4 lb of A2L charge require detection",
+    "Some manufacturers warn that aerosols, solvents and certain cleaners near the sensor can trigger false alarms"
+   ],
+   "checks": [
+    "Read the mitigation board LED code and the manual's table",
+    "Check sensor wiring and connector first",
+    "Replacement sensors may come pre-addressed (Trane: Modbus address 50); use the OEM part and don't mix brands",
+    "Mitigation continues for a set time after the alarm clears (Trane Symbio: at least 5 minutes)"
+   ],
+   "tip": "On 2025+ equipment, a 'blower won't shut off, no cooling' call is often the leak sensor. Leak-check before assuming a false alarm.",
+   "src": "Trane support articles (LDS, Symbio); Lennox RDS literature; ACHR News; HVAC School (A2L transition)"
+  },
+  {
+   "id": "a2l-handling",
+   "title": "Working on A2L systems",
+   "tags": [
+    "a2l",
+    "r-454b",
+    "r-32",
+    "brazing",
+    "recovery",
+    "tools",
+    "safety",
+    "flammable"
+   ],
+   "applies": "",
+   "causes": [
+    "Mildly flammable refrigerant: ignition sources matter during leaks and brazing"
+   ],
+   "checks": [
+    "Use leak detectors, recovery machines and vacuum pumps rated for A2L",
+    "Ventilate the work area; check for refrigerant before brazing",
+    "Recover, then purge with nitrogen before applying heat",
+    "Follow the manufacturer's A2L training and labeling requirements"
+   ],
+   "tip": "Treat A2L work like R-410A plus ignition-source control.",
+   "src": "Manufacturer A2L literature; HVAC School"
+  },
+  {
+   "id": "economizer",
+   "title": "RTU economizer not working",
+   "tags": [
+    "economizer",
+    "damper",
+    "rtu",
+    "rooftop",
+    "enthalpy",
+    "outside air",
+    "school",
+    "commercial",
+    "jade",
+    "w7220"
+   ],
+   "applies": "",
+   "causes": [
+    "Stuck damper (corroded blades, broken linkage, failed actuator) — the most common failure",
+    "Failed or drifting outdoor air temperature or enthalpy sensor (a bad humidity sensor fakes enthalpy)",
+    "Wrong changeover setpoint or minimum position",
+    "BAS sequence fighting the unit controller"
+   ],
+   "checks": [
+    "If the compressor runs on a mild day, the economizer probably isn't working",
+    "Command the damper open and closed from the controller and watch it move fully",
+    "Compare OAT, RAT and MAT readings to a calibrated thermometer",
+    "Check the economizer controller's status LED or fault menu"
+   ],
+   "tip": "A damper stuck open causes high humidity in summer and frozen coils and freezestat trips in winter.",
+   "src": "PNNL Economizers 101; UC Davis WCEC; NREL; The Mechanical Room"
+  },
+  {
+   "id": "freezestat",
+   "title": "Freezestat / low-temp trips on AHUs, RTUs and unit ventilators",
+   "tags": [
+    "freezestat",
+    "freeze stat",
+    "low limit",
+    "unit ventilator",
+    "ahu",
+    "hot water coil",
+    "steam coil",
+    "school",
+    "winter"
+   ],
+   "applies": "",
+   "causes": [
+    "Outdoor air damper stuck open, not closing tight, or missing seals",
+    "Stratification: cold outside air layering across part of the coil",
+    "Steam valve or trap failure, hot water valve not opening, pump off, boiler reset too low",
+    "Freezestat capillary placed badly or failing",
+    "Control sequence not driving the heating valve open on low temp"
+   ],
+   "checks": [
+    "Override the dampers and verify they close fully",
+    "Check steam pressure before the valve and at the coil, or hot water flow and temperature",
+    "Trend discharge, mixed air and outdoor air temps with damper and valve positions",
+    "Classroom unit ventilators often disable at about 38°F discharge and need a manual reset (Trane UV example)"
+   ],
+   "tip": "A frozen coil in a school is an expensive repair; fix the damper or valve, not just the freezestat.",
+   "src": "Penn State OPP freezestat bulletin; Trane unit ventilator manuals; EDT freeze protection article"
+  },
+  {
+   "id": "unit-ventilator",
+   "title": "Classroom unit ventilator complaints",
+   "tags": [
+    "unit ventilator",
+    "classroom",
+    "school",
+    "cold room",
+    "hot room",
+    "noise",
+    "pneumatic",
+    "face and bypass"
+   ],
+   "applies": "",
+   "causes": [
+    "Discharge grille blocked by books, plants or furniture on top of the unit",
+    "Filters clogged",
+    "Face-and-bypass damper or control valve stuck",
+    "Pneumatic controls: low main air, leaking branch lines, failed actuators",
+    "Outdoor air damper linkage broken",
+    "BAS schedule wrong (holidays, snow days, daylight saving change)"
+   ],
+   "checks": [
+    "Ask when the complaint happens (Monday mornings, after breaks)",
+    "Check the BAS occupancy schedule and morning warm-up settings",
+    "Verify valve and damper response to a command"
+   ],
+   "tip": "Cold classroom first thing Monday morning? Check the schedule before the equipment.",
+   "src": "Trane unit ventilator manuals; field practice"
+  },
+  {
+   "id": "school-schedules",
+   "title": "School buildings: schedules and seasons",
+   "tags": [
+    "school",
+    "schedule",
+    "bas",
+    "bms",
+    "holiday",
+    "summer",
+    "humidity",
+    "weekend",
+    "occupancy"
+   ],
+   "applies": "",
+   "causes": [
+    "Equipment scheduled off over long weekends or breaks, then can't recover by first bell",
+    "Summer shutdown or setback letting humidity climb and mold grow",
+    "Override buttons left on, running units all night",
+    "Gyms and cafeterias with different schedules than classrooms"
+   ],
+   "checks": [
+    "Review schedules with facilities before holidays and summer",
+    "Add early start or optimal start before Mondays and after breaks",
+    "Keep humidity control running in summer even when unoccupied"
+   ],
+   "tip": "Keep a note per school of its BAS login, schedule quirks and who to call for after-hours access.",
+   "src": "Field practice"
+  },
+  {
+   "id": "rtu-belts-drains",
+   "title": "RTU belts and draw-through condensate traps",
+   "tags": [
+    "rtu",
+    "rooftop",
+    "belt",
+    "sheave",
+    "condensate",
+    "trap",
+    "draw through",
+    "water in ceiling",
+    "school",
+    "commercial"
+   ],
+   "applies": "",
+   "causes": [
+    "Worn, glazed or loose belts causing low airflow and squealing",
+    "Sheaves misaligned",
+    "Draw-through units without a properly sized trap: the pan can't drain against negative pressure and water blows into the duct or ceiling tiles",
+    "Trap dries out in winter and whistles or pulls air"
+   ],
+   "checks": [
+    "Check belt tension and alignment every PM; replace in matched sets",
+    "Verify trap height meets the manufacturer's spec for the unit's static pressure",
+    "Prime traps at seasonal startup"
+   ],
+   "tip": "Water stains on ceiling tiles near an RTU curb are often a trap problem, not a roof leak.",
+   "src": "Field practice; manufacturer installation manuals"
+  },
+  {
+   "id": "rtu-gas-pressure",
+   "title": "Multiple RTUs failing ignition on cold mornings",
+   "tags": [
+    "rtu",
+    "gas pressure",
+    "ignition",
+    "cold morning",
+    "school",
+    "commercial",
+    "lockout",
+    "heat"
+   ],
+   "applies": "",
+   "causes": [
+    "Undersized gas main: when every unit fires at morning start-up, inlet pressure sags and some units fail to light",
+    "Snow or ice blocking flue hoods and intakes",
+    "Wind blowing out flames on rooftop units"
+   ],
+   "checks": [
+    "Measure inlet gas pressure at the farthest unit while all units fire",
+    "Stage start times in the BAS so units don't all fire at once",
+    "Check flue hoods and intakes after snow"
+   ],
+   "tip": "If the same units lock out every cold morning but test fine at noon, measure gas pressure at 6 a.m.",
+   "src": "Field practice"
+  },
+  {
+   "id": "boiler-short-cycle",
+   "title": "Boiler short cycling (hydronic)",
+   "tags": [
+    "boiler",
+    "short cycling",
+    "hydronic",
+    "condensing boiler",
+    "flow",
+    "air",
+    "pump",
+    "low water cutoff",
+    "school"
+   ],
+   "applies": "",
+   "causes": [
+    "Oversized boiler or low load",
+    "Low flow through a condensing boiler (it needs minimum flow; the internal pump often can't handle the whole system — use primary/secondary or a low-loss header)",
+    "Air in the system; no working air eliminator",
+    "Thermostat set for forced air instead of hydronic cycles",
+    "Outdoor reset curve set wrong",
+    "Dirty heat exchanger"
+   ],
+   "checks": [
+    "Measure temperature rise across the boiler (typically about 20–30°F; too high = low flow)",
+    "Check system pressure and purge air",
+    "Check the boiler's cycle and anti-short-cycle settings"
+   ],
+   "tip": "A condensing boiler doing short burns before settling down is often a flow or piping problem, not a bad boiler.",
+   "src": "HeatingHelp forum; Ray Wohlfarth (PM Engineer); Caleffi Idronics 32"
+  },
+  {
+   "id": "boiler-water",
+   "title": "Boiler losing water, relief weeping, low-water cutoff",
+   "tags": [
+    "boiler",
+    "relief valve",
+    "expansion tank",
+    "low water cutoff",
+    "lwco",
+    "pressure",
+    "leak"
+   ],
+   "applies": "",
+   "causes": [
+    "Waterlogged expansion tank: pressure climbs when hot and the relief valve weeps",
+    "Leaking hydronic coils in air handlers or unit ventilators",
+    "Dirty LWCO probe or low fill pressure tripping the cutoff"
+   ],
+   "checks": [
+    "Compare cold vs hot system pressure",
+    "Check the tank's air charge with the system isolated and drained down",
+    "Inspect coils in AHUs and unit ventilators for leaks"
+   ],
+   "tip": "Rising pressure when hot almost always means the expansion tank.",
+   "src": "Ray Wohlfarth (PM Engineer); field practice"
+  },
+  {
+   "id": "steam-traps",
+   "title": "Steam traps in schools",
+   "tags": [
+    "steam",
+    "trap",
+    "unit ventilator",
+    "radiator",
+    "water hammer",
+    "school",
+    "heat won't shut off"
+   ],
+   "applies": "",
+   "causes": [
+    "Trap failed open: steam blows into the return, rooms overheat, condensate pumps flood",
+    "Trap failed closed: coil fills with condensate, no heat, freeze risk",
+    "Mains not pitched, causing water hammer"
+   ],
+   "checks": [
+    "Check trap discharge temperature or use an ultrasonic tester",
+    "Check for steam in the condensate return"
+   ],
+   "tip": "One failed-open trap can overheat a whole wing.",
+   "src": "HeatingHelp; Penn State OPP"
+  },
+  {
+   "id": "vav",
+   "title": "VAV box problems",
+   "tags": [
+    "vav",
+    "reheat",
+    "damper",
+    "airflow sensor",
+    "commercial",
+    "school",
+    "too hot",
+    "too cold"
+   ],
+   "applies": "",
+   "causes": [
+    "Reheat valve stuck open or closed",
+    "Damper actuator slipping on its shaft",
+    "Airflow pickup tubes reversed, kinked or plugged",
+    "Minimum airflow set too high or too low"
+   ],
+   "checks": [
+    "Command the damper and valve from the BAS and watch them move",
+    "Check measured airflow against setpoint"
+   ],
+   "tip": "If the box reports perfect airflow but the room is stuffy, check the pickup tubes.",
+   "src": "Field practice"
+  },
+  {
+   "id": "before-reset",
+   "title": "Before you reset anything",
+   "tags": [
+    "reset",
+    "power cycle",
+    "codes",
+    "fault history",
+    "diagnosis",
+    "callback"
+   ],
+   "applies": "",
+   "causes": [
+    "A power cycle can clear the evidence and make a fault look fixed",
+    "Open safeties have a cause; repeated trips can wear the switch out"
+   ],
+   "checks": [
+    "Photograph or video the blinking codes and fault history",
+    "Note what was calling and what was running",
+    "Ask the customer what happened and what they tried",
+    "Check airflow basics first",
+    "Follow the manufacturer's test sequence, then verify the repair"
+   ],
+   "tip": "Safeties don't just fail. Find out why the switch opened before replacing it.",
+   "src": "HVAC School ('HVAC Overloads and Safety Switches Don't Just Fail'); HVAC School podcast"
+  },
+  {
+   "id": "rodents",
+   "title": "Rodent and lawn equipment damage",
+   "tags": [
+    "rodent",
+    "chewed",
+    "mouse",
+    "rat",
+    "squirrel",
+    "wire",
+    "string trimmer",
+    "intermittent"
+   ],
+   "applies": "",
+   "causes": [
+    "Chewed thermostat and line voltage wires at the outdoor unit or attic",
+    "Soy-based wire insulation attracting rodents",
+    "Trimmer cuts on the low-voltage wire near the condenser"
+   ],
+   "checks": [
+    "Inspect the whole run where it's exposed",
+    "Protect wire with conduit or sleeve at the outdoor unit"
+   ],
+   "tip": "Intermittent fuse blowing or comm errors with no obvious cause: follow the wire outside.",
+   "src": "HeatingHelp; Tiger Droppings home forum; HVAC School"
+  },
+  {
+   "id": "voltage-drop",
+   "title": "Use voltage drop to find bad connections",
+   "tags": [
+    "voltage drop",
+    "connection",
+    "burned",
+    "lug",
+    "contactor",
+    "breaker",
+    "intermittent"
+   ],
+   "applies": "",
+   "causes": [
+    "Loose lugs, corroded spades, pitted contacts and weak breakers all show as voltage drop under load"
+   ],
+   "checks": [
+    "Measure across each connection or contact while the load is running",
+    "Compare to the source voltage at the disconnect"
+   ],
+   "tip": "An ohmmeter on a dead circuit won't find a connection that only fails under load.",
+   "src": "HVAC School (contactor article); field practice"
+  },
+  {
+   "id": "duct-return-leak",
+   "title": "Return leaks in hot attics",
+   "tags": [
+    "return leak",
+    "attic",
+    "high suction",
+    "low capacity",
+    "humidity",
+    "duct"
+   ],
+   "applies": "",
+   "causes": [
+    "Disconnected or torn return duct pulling hot, humid attic air",
+    "Return plenum leaks around the furnace or air handler"
+   ],
+   "checks": [
+    "Compare return temperature at the unit with room temperature",
+    "Check for high suction pressure and high superheat that don't match indoor conditions"
+   ],
+   "tip": "A 'can't keep up' call with high return temperature is often a return leak, not the equipment.",
+   "src": "Field practice"
+  },
+  {
+   "id": "drip-loops",
+   "title": "Moisture getting into controls and motors",
+   "tags": [
+    "moisture",
+    "drip loop",
+    "ecm",
+    "board",
+    "corrosion",
+    "condensation"
+   ],
+   "applies": "",
+   "causes": [
+    "Wires running downhill into connectors carry condensation into them",
+    "Unsealed cabinet penetrations draw humid air in and sweat inside"
+   ],
+   "checks": [
+    "Add drip loops before connectors",
+    "Seal penetrations on the cabinet"
+   ],
+   "tip": "Repeated ECM module failures in humid spaces often trace to missing drip loops.",
+   "src": "HVAC School ('Drip Loops and Straws')"
+  },
+  {
+   "id": "brand-codes",
+   "title": "Reading blink codes",
+   "tags": [
+    "code",
+    "blink",
+    "flash",
+    "fault code",
+    "carrier",
+    "goodman",
+    "trane",
+    "lennox",
+    "rheem"
+   ],
+   "applies": "",
+   "causes": [
+    "Codes vary by board revision, even within one brand"
+   ],
+   "checks": [
+    "Use the label on the blower door or the board's manual for the exact unit",
+    "Carrier/Bryant examples: 31 = pressure switch didn't close or opened during run; 23 = pressure switch didn't open after the call; 33 = limit circuit (limit or rollout) open; 34 = ignition proving failure (flame sense)",
+    "Record the code history; many boards store the last several faults"
+   ],
+   "tip": "When the label is missing, the model number on the plate will pull up the manual; don't guess from a code table for another board.",
+   "src": "HVAC School; Carrier service literature"
+  }
+ ]
+}
